@@ -265,22 +265,166 @@
       font-size: 15px;
     }
 
-    @media(max-width: 900px) {
-      .poster {
-        width: 100%;
-      }
+    @media (max-width: 768px) {
 
-      .hero,
-      .info-grid,
-      .bottom,
-      .list {
-        grid-template-columns: 1fr;
-      }
+  body{
+    padding: 10px;
+    align-items: flex-start;
+  }
 
-      .title h1 {
-        font-size: 64px;
-      }
-    }
+  .poster{
+    width: 100%;
+    border-radius: 24px;
+    min-height: auto;
+  }
+
+  .content{
+    padding: 20px;
+  }
+
+  .top{
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .logo{
+    width: 120px;
+    height: 120px;
+    margin: auto;
+  }
+
+  .logo img{
+    width: 170%;
+    height: 170%;
+  }
+
+  .badge{
+    width: 100%;
+    border-radius: 18px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .title{
+    margin-top: 20px;
+  }
+
+  .title h1{
+    font-size: 52px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .title p{
+    font-size: 16px;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  .hero{
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .hero-text h2{
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .hero-text p{
+    font-size: 15px;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .hero-image{
+    height: 220px;
+  }
+
+  .info-grid{
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .card{
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .card h3{
+    font-size: 16px;
+  }
+
+  .card p{
+    font-size: 14px;
+  }
+
+  .perform{
+    padding: 20px;
+    margin-top: 30px;
+  }
+
+  .perform h2{
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .list{
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .item{
+    font-size: 15px;
+    padding: 16px;
+  }
+
+  .bottom{
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+
+  .sponsor-box,
+  .ticket-box{
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .sponsor-logos{
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .sponsor{
+    height: 70px;
+    font-size: 12px;
+  }
+
+  .qr{
+    width: 150px;
+    height: 150px;
+  }
+
+  .btn{
+    padding: 14px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+
+  .footer{
+    margin-top: 30px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .footer a{
+    word-break: break-word;
+  }
+
+}
   </style>
 </head>
 <body>
