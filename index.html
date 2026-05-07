@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mutu Orchestra - Family Concert</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      min-height: 100vh;
+    }
+
+    .poster {
+      width: 900px;
+      min-height: 1400px;
+      border-radius: 35px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at top left, #ff6b00 0%, transparent 35%),
+        radial-gradient(circle at top right, #00bfff 0%, transparent 35%),
+        radial-gradient(circle at bottom center, #ff2e63 0%, transparent 40%),
+        linear-gradient(180deg, #0b1020 0%, #111827 100%);
+      color: white;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 50px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+.logo {
+  width: 160px;
+  height: 160px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  
+}
+
+.logo img {
+  width: 200%;
+  height: 200%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+    .badge {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .title {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .title h1 {
+      font-size: 96px;
+      line-height: 0.95;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #ffb347, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    .title p {
+      margin-top: 20px;
+      font-size: 24px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+    }
+
+    .hero {
+      margin-top: 50px;
+      padding: 40px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      font-size: 52px;
+      margin-bottom: 15px;
+      line-height: 1.1;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-image {
+      height: 350px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05)),
+        url('Logo/Hut RI 80.jpg') center/cover;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .info-grid {
+      margin-top: 45px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #ffcc70;
+    }
+
+    .card p {
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .perform {
+      margin-top: 50px;
+      padding: 35px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .perform h2 {
+      font-size: 40px;
+      margin-bottom: 25px;
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .item {
+      background: rgba(255,255,255,0.07);
+      padding: 18px 22px;
+      border-radius: 18px;
+      font-size: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .bottom {
+      margin-top: 55px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 25px;
+    }
+
+    .sponsor-box, .ticket-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 30px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .sponsor-logos {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .sponsor {
+      height: 90px;
+      border-radius: 18px;
+      border: 2px dashed rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .qr {
+      width: 200px;
+      height: 200px;
+      background: white;
+      margin: 20px auto;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      font-weight: 700;
+    }
+
+    .btn {
+      margin-top: 15px;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #ff7b00, #ff2e63);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+    }
+
+    @media(max-width: 900px) {
+      .poster {
+        width: 100%;
+      }
+
+      .hero,
+      .info-grid,
+      .bottom,
+      .list {
+        grid-template-columns: 1fr;
+      }
+
+      .title h1 {
+        font-size: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="overlay"></div>
+
+    <div class="content">
+      <div class="top">
+        <div class="logo">
+  <img src="Logo/logo 1.png" alt="Mutu Orchestra Logo">
+</div>
+
+        <div class="badge">
+          Family Concert<br>5 Juni 2026
+        </div>
+      </div>
+
+      <div class="title">
+        <h1>Family<br>Concert</h1>
+        <p>"Harmoni Musik, Kebersamaan Tanpa Batas"</p>
+      </div>
+
+      <div class="hero">
+        <div class="hero-text">
+          <h2>Live Orchestra Experience</h2>
+          <p>
+            Nikmati malam penuh kehangatan bersama keluarga dengan pertunjukan orchestra modern,
+            visual art show, dan penampilan spesial dari performer terbaik.
+          </p>
+        </div>
+
+        <div class="hero-image"></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="card">
+          <h3>📅 Tanggal</h3>
+          <p>Sabtu, 5 Juni 2026<br>19.30 WIB - Selesai</p>
+        </div>
+
+        <div class="card">
+          <h3>📍 Lokasi</h3>
+          <p>SMK TI Muhammadiyah Cikampek<br>Karawang, Jawa Barat</p>
+        </div>
+
+        <div class="card">
+          <h3>🎟 Tiket</h3>
+          <p>VIP : Rp -<br>Regular : Rp50.000</p>
+        </div>
+      </div>
+
+      <div class="perform">
+        <h2>✨ Performance</h2>
+
+        <div class="list">
+          <div class="item">🎻 Orchestra Performance</div>
+          <div class="item">🎤 Vocal Collaboration</div>
+          <div class="item">🎸 Modern Band</div>
+          <div class="item">🎹 Instrumental Ensemble</div>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="sponsor-box">
+          <h2>🤝 Sponsor & Partner</h2>
+
+          <div class="sponsor-logos">
+            <div class="sponsor">Logo Sponsor 1</div>
+            <div class="sponsor">Logo Sponsor 2</div>
+            <div class="sponsor">Logo Sponsor 3</div>
+            <div class="sponsor">Logo Sponsor 4</div>
+            <div class="sponsor">Logo Sponsor 5</div>
+            <div class="sponsor">Logo Sponsor 6</div>
+          </div>
+        </div>
+
+        <div class="ticket-box">
+          <h2>🎫 Scan Ticket</h2>
+
+          <div class="qr">
+            QR CODE
+          </div>
+
+          <button class="btn">Pesan Tiket Sekarang</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        Instagram : <a href="https://www.instagram.com/mutu_orchestra/" target="_blank">@mutu_orchestra</a> • TikTok : <a href="https://www.tiktok.com/@mutuorchestraofficial?is_from_webapp=1&sender_device=pc" target="_blank">@mutuorchestra</a> • Contact : 08-
+      </div>
+    </div>
+  </div>
+</body>
+</html>
